@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoS5.PersonCRUDPage"
+             Title="Gestión de Personas">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+            
+            <!-- Título -->
+            <Label Text="Gestión de Personas" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,20"/>
+
+            <!-- Formulario para agregar/editar -->
+            <Frame BackgroundColor="#F0F0F0" 
+                   CornerRadius="10" 
+                   Padding="15" 
+                   Margin="0,0,0,20">
+                <StackLayout Spacing="10">
+                    <Label Text="Información de la Persona" 
+                           FontSize="18" 
+                           FontAttributes="Bold"/>
+                    
+                    <Label Text="ID:" FontSize="14"/>
+                    <Entry x:Name="IdEntry" 
+                           Placeholder="ID (solo para editar)" 
+                           Keyboard="Numeric"
+                           IsReadOnly="True"
+                           BackgroundColor="White"
+                           TextColor="Gray"/>
+                    
+                    <Label Text="Nombre:" FontSize="14"/>
+                    <Entry x:Name="NameEntry" 
+                           Placeholder="Ingrese el nombre" 
+                           BackgroundColor="White"/>
+                    
+                    <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                        <Button x:Name="SaveButton" 
+                                Text="Guardar" 
+                                BackgroundColor="#4CAF50" 
+                                TextColor="White"
+                                WidthRequest="100"
+                                Clicked="SaveButton_Clicked"/>
+                        
+                        <Button x:Name="ClearButton" 
+                                Text="Limpiar" 
+                                BackgroundColor="#FF9800" 
+                                TextColor="White"
+                                WidthRequest="100"
+                                Clicked="ClearButton_Clicked"/>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+
+            <!-- Mensaje de estado -->
+            <Label x:Name="StatusLabel" 
+                   Text="" 
+                   FontSize="14" 
+                   HorizontalOptions="Center" 
+                   TextColor="#666"
+                   Margin="0,20,0,0"/>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

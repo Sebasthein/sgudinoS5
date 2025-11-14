@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoS5.PersonListPage"
+             Title="Lista de Personas">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+
+            <!-- Título -->
+            <Label Text="Lista de Personas"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Botón para agregar nueva persona -->
+            <Button x:Name="AddPersonButton"
+                    Text="Agregar Nueva Persona"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="AddPersonButton_Clicked"
+                    HorizontalOptions="Fill"
+                    HeightRequest="50"/>
+
+            <!-- Lista de personas -->
+            <CollectionView x:Name="listaPersonas">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Text="{Binding Id}" Grid.Column="0" VerticalOptions="Center"/>
+                            <Label Text="{Binding Name}" Grid.Column="1" VerticalOptions="Center"/>
+                            <StackLayout Grid.Column="2" Orientation="Horizontal" Spacing="5">
+                                <Button Text="Editar" BackgroundColor="#2196F3" TextColor="White" FontSize="12" CommandParameter="{Binding}" Clicked="EditButton_Clicked"/>
+                                <Button Text="Eliminar" BackgroundColor="#F44336" TextColor="White" FontSize="12" CommandParameter="{Binding}" Clicked="DeleteButton_Clicked"/>
+                            </StackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Mensaje de estado -->
+            <Label x:Name="StatusLabel"
+                   Text=""
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="#666"
+                   Margin="0,20,0,0"/>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
